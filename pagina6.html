@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualización de Datos DANE</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; color: #333; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #004b87; color: white; }
+    </style>
+</head>
+<body>
+
+    <h2>Datos Estadísticos Extraídos</h2>
+    <div id="contenedor-datos">
+        <table id="tabla-datos">
+            <thead>
+                <tr>
+                    <th>Indicador</th>
+                    <th>Valor / Porcentaje</th>
+                    <th>Periodo</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Los datos se cargarán aquí -->
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        // Simulación de datos provenientes de una consulta API o JSON del DANE
+        const datosDANE = [
+            { indicador: "Tasa de Desempleo (Nacional)", valor: "10.8%", periodo: "Marzo 2026" },
+            { indicador: "IPC (Inflación Anual)", valor: "3.54%", periodo: "Marzo 2026" }
+        ];
+
+        const tbody = document.querySelector('#tabla-datos tbody');
+
+        datosDANE.forEach(item => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${item.indicador}</td>
+                <td>${item.valor}</td>
+                <td>${item.periodo}</td>
+            `;
+            tbody.appendChild(tr);
+        });
+    </script>
+</body>
+</html>
